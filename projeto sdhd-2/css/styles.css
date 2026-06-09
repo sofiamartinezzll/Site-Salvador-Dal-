@@ -1,0 +1,496 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-light: #f4f4f4;
+    --color-dark: #111;
+    --color-orange: #a51111;
+    --color-orange-alpha: rgba(255, 102, 0,.4);
+
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Albert Sans", sans-serif;
+    background-color: #000000;
+}
+
+a {
+    color: var(--color-light);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+a:hover {
+    color: var(--color-orange);
+}
+
+ul {
+    list-style: none;
+}
+
+
+.header-page {
+    color: var(--color-light);
+    width: 100%;
+    color: var(--color-light);
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.header-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, .3)),
+        url(../images/dali_salvador.jpg);
+    width: 100%;
+    height: 100vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center; 
+    background-attachment: fixed;
+    color: var(--color-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    padding-left: 10px;
+}
+
+.texto-lateral {
+    color: white;
+    max-width: 650px;
+}
+
+.texto-lateral h2 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.texto-lateral p {
+    color: #ccc;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-size: 8vmin;
+    width: 50%;
+    text-wrap: balance;
+    line-height: 1;
+    animation: titulo .5s linear;
+}
+
+
+/* animação para o .hero-title */
+@keyframes titulo {
+    from {
+        transform: translateX(-600px);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.hero-text {
+    font-weight: 900;
+    text-wrap: balance;
+}
+
+.btn {
+    background-color: var(--color-light);
+    text-decoration: none;
+    color: #000000;
+    padding: 10px 40px;
+    font-weight: 900;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background-color: var(--color-orange);
+    color: var(--color-light);
+}
+
+.seta {
+    animation: arrow 1s linear infinite;
+}
+
+@keyframes arrow {
+    50% {
+        transform: translateX(10px);
+    }
+
+}
+
+.hero span {
+    color: #930808;
+}
+
+section {
+
+    min-height: 100dvh;
+}
+
+.Obras {
+    
+    padding-left: 40px;
+}
+
+
+.titles {
+    font-size: 8vmin;
+    color: var(--color-light) ;
+    text-align: center;
+    padding: 60px 0;
+}
+.grid-motos{
+display:flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 30px;
+}
+
+.cor {
+    color: var(--color-orange);
+}
+
+.grid-motos-card {
+    width: 25%;
+    box-shadow: inset 0px 0px 7px var(--color-orange);
+    border-radius: 10px;
+    padding: 20px;
+    margin-block: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-light);
+    transition: .5s;
+    animation: viewMoto;
+    animation-timeline: view();
+}
+
+.grid-motos-card:hover {
+    scale: 1.1
+}
+
+
+.grid-motos-card img {
+    width: 100%;
+    transition: .7s;
+
+}
+
+.grid-motos-card:hover img{
+    filter: drop-shadow(0 0 13px var(--color-orange));
+}
+
+.grid-motos-card h3 {
+    margin-block: 20px;
+}
+
+/* animação para as motos dos cards  */
+@keyframes viewMoto {
+
+    from{
+        opacity: 0;
+        transform: scale(.5);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+    
+}
+
+
+
+.galeria{
+    width: 90%;
+    margin: 30px auto;
+}
+
+.galeria h2{
+    color:var(--color-light);
+  font-size: 6vmin;
+  margin-bottom: 30px;
+
+}
+.grid-galeria{
+    columns: 3 300px;
+}
+
+.grid-galeria img{
+    width: 100%;
+    margin-block: 10px;
+    border-radius: 5px;
+    border: 3px solid var(--color-orange);
+    transition: .5s;
+    position: relative;
+}
+
+
+.grid-galeria img:hover {
+    filter: grayscale(.8);
+    scale: 1.15;
+    z-index: 1;
+
+}
+
+
+
+
+
+
+
+
+/* responsivo */
+
+@media(width <=900px) {
+.grid-motos-card{
+    width: 45%;
+}
+}
+
+@media(width <= 650px){
+.grid-motos{
+    width: 98%;
+}
+}
+
+
+
+
+
+.obra-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.obra-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.texto-obra {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.obra-card:hover .texto-obra {
+    opacity: 1;
+}
+
+
+
+
+.grid-VP {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+.texto-lateral {
+    color: white;
+    max-width: 700px;
+}
+
+.texto-lateral h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.texto-lateral p {
+    color: #ccc;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+.museus{
+    padding: 100px 8%;
+    background-color: #000;
+}
+
+.container-museus{
+    width: 100%;
+    max-width: 950px;
+    margin: 40px auto 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+.card-museu{
+    width: 100%;
+    background-color: #111;
+    border: 2px solid darkred;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .4s;
+    text-decoration: none;
+    display: block;
+}
+
+.card-museu:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(165, 17, 17, .6);
+}
+
+.imagem-museu{
+    position: relative;
+    overflow: hidden;
+}
+
+.imagem-museu img{
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
+}
+
+.overlay-museu{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+
+    opacity: 0;
+    transition: .4s;
+}
+
+.imagem-museu:hover .overlay-museu{
+    opacity: 1;
+}
+
+.imagem-museu:hover img{
+    transform: scale(1.12);
+}
+
+.info-museu{
+    padding: 22px;
+}
+
+.info-museu h3{
+    color: white;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.info-museu p{
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.localizacao{
+    color: darkred;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+@media (max-width: 768px){
+    .container-museus{
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+}
+
+.curiosidade-linha{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    margin: -10px auto 60px;
+}
+
+.numero-curiosidade{
+    font-size: 180px;
+    font-weight: 900;
+    color: rgba(165, 17, 17, .35);
+    line-height: 1;
+}
+
+.curiosidade-destaque{
+    max-width: 600px;
+    text-align: center;
+}
+
+.curiosidade-destaque img{
+    width: 100%;
+    border-radius: 15px;
+    border: 3px solid darkred;
+    display: block;
+    margin-bottom: 25px;
+}
+
+.curiosidade-destaque h3{
+    color: white;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.curiosidade-destaque p{
+    color: #ccc;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.curiosidades {
+    min-height: 0 !important;
+    padding-top: 30px;
+}
+
+.curiosidades .titles {
+    padding: 0 0 -300px;
+}
+
+.curiosidade-linha {
+    margin-top: 0 !important;
+}
+
+.curiosidade-linha{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    margin: 80px auto;
+}
